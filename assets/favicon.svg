@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 22 180 180" width="64" height="64"><rect x="10" y="22" width="180" height="180" rx="40" fill="#1a1e1d"/>
+  <defs>
+    <path id="body" d="M78 57 C66 60 50 64 36 70 C52 72 66 74 80 77 C76 92 72 112 76 138 C80 166 92 188 108 212 C118 230 126 262 136 298 L150 298 C154 270 160 240 164 205 C168 170 160 132 146 104 C138 86 130 66 120 52 C112 41 98 37 90 40 C84 43 80 49 78 57 Z"/>
+    <g id="streaks">
+      <path d="M150 110 L176 196 L156 160 Z"/>
+      <path d="M158 160 L178 250 L160 214 Z"/>
+      <path d="M146 196 L170 292 L150 250 Z"/>
+      <path d="M118 222 L132 300 L124 236 Z"/>
+      <path d="M104 204 L112 262 L100 218 Z"/>
+      <path d="M90 176 L94 230 L86 190 Z"/>
+      <path d="M158 240 L162 300 L154 262 Z"/>
+    </g>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#fff"/><stop offset=".72" stop-color="#000"/>
+    </linearGradient>
+    <mask id="top" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="300"><rect width="200" height="300" fill="url(#fade)"/></mask>
+    <filter id="edge" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="dry" x="-10%" y="-5%" width="120%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.38 0.012" numOctaves="2" seed="9" result="v"/>
+      <feColorMatrix in="v" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 3.9" result="lines"/>
+      <feComposite in="rough" in2="lines" operator="in"/>
+    </filter>
+  </defs>
+  <g fill="#e9edf0">
+    <g filter="url(#dry)"><use href="#body"/><use href="#streaks"/></g>
+    <g filter="url(#edge)" mask="url(#top)"><use href="#body"/></g>
+  </g>
+
+</svg>

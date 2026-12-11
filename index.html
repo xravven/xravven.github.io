@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ravven · writeups</title>
+<meta name="description" content="Writeups by ravven: rooms, machines and challenges solved step by step.">
+<link rel="canonical" href="https://xravven.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ravven">
+<meta property="og:title" content="ravven · writeups">
+<meta property="og:description" content="Writeups by ravven: rooms, machines and challenges solved step by step.">
+<meta property="og:url" content="https://xravven.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ravven · writeups">
+<meta name="twitter:description" content="Writeups by ravven: rooms, machines and challenges solved step by step.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="/assets/favicon.svg?v=0e71baa9" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=07101031">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<canvas class="bg" aria-hidden="true"></canvas>
+<header><div class="in">
+  <a class="me" href="/" aria-label="ravven, home"><img src="/assets/logo.svg?v=f7049741" alt="" width="22" height="33"><span>ravven</span></a>
+  <nav class="links">
+    <div class="dd"><button type="button" class="ddb" aria-haspopup="true">CTF<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="menu" role="menu"><a href="/" role="menuitem">All writeups<span class="n">7</span></a><a href="/?p=TryHackMe" role="menuitem">TryHackMe<span class="n">7</span></a></div></div>
+    <button type="button" class="sbtn" aria-label="Search writeups" title="Search ( / )"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  </nav>
+  <div class="progress"></div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Every box tells a story.</h1>
+    <p class="plats">TryHackMe</p>
+    <p class="count"><span id="cnt">7</span> writeups</p>
+  </section>
+  <ul class="cards"><li class="card" data-platform="TryHackMe">
+  <a href="/writeups/dav/">
+    <img class="cover" src="/images/dav/cover.webp?v=b38eb064" alt="" loading="lazy">
+    <div class="cbody">
+      <h2>Dav</h2>
+      <p>Dav is an easy TryHackMe box with only Apache on port 80. A directory scan found /webdav behind a login, and a common WebDAV default login opened it. I uploaded a PHP reverse shell with cadaver, ran it from the browser and got a shell as www-data. sudo let www-data run cat as root, so I read the root flag without needing a root shell.</p>
+      <div class="cmeta"><span>TryHackMe</span><i>·</i><time datetime="2026-12-08">8 Dec 2026</time></div>
+    </div>
+  </a>
+</li><li class="card" data-platform="TryHackMe">
+  <a href="/writeups/simple-ctf/">
+    <img class="cover" src="/images/simple-ctf/cover.webp?v=6e00b3c8" alt="" loading="lazy">
+    <div class="cbody">
+      <h2>Simple CTF</h2>
+      <p>Simple CTF is a TryHackMe machine running an old CMS Made Simple site. I matched its version to a public SQL injection, dumped the admin password hash and cracked it. A note on anonymous FTP said the same weak password was used for the system user, so I logged in over SSH on port 2222. That user could run vim as root, which gave me a root shell.</p>
+      <div class="cmeta"><span>TryHackMe</span><i>·</i><time datetime="2026-11-24">24 Nov 2026</time></div>
+    </div>
+  </a>
+</li><li class="card" data-platform="TryHackMe">
+  <a href="/writeups/easypeasy/">
+    <img class="cover" src="/images/easypeasy/cover.webp?v=aeb55b1d" alt="" loading="lazy">
+    <div class="cbody">
+      <h2>Easy Peasy</h2>
+      <p>Easy Peasy is a TryHackMe machine full of small clues spread across two web servers. I followed hidden page source, decoded text and cracked a hash, which unlocked SSH credentials hidden inside an image. Once in, I found a cron script that ran as root but was writable by my user, and turned it into a root reverse shell.</p>
+      <div class="cmeta"><span>TryHackMe</span><i>·</i><time datetime="2026-11-23">23 Nov 2026</time></div>
+    </div>
+  </a>
+</li><li class="card" data-platform="TryHackMe">
+  <a href="/writeups/pickle-rick/">
+    <img class="cover" src="/images/pickle-rick/cover.webp?v=86a37c3f" alt="" loading="lazy">
+    <div class="cbody">
+      <h2>Pickle Rick</h2>
+      <p>Pickle Rick is a TryHackMe web machine. I found a username in the page source and a password in robots.txt, which opened a command panel on the site. The panel blocked some commands, so I sent a Python reverse shell through it and got a shell as www-data. The web user could run anything as root with sudo, which gave me the last ingredient.</p>
+      <div class="cmeta"><span>TryHackMe</span><i>·</i><time datetime="2026-11-23">23 Nov 2026</time></div>
+    </div>
+  </a>
+</li><li class="card" data-platform="TryHackMe">
+  <a href="/writeups/fowsniff/">
+    <img class="cover" src="/images/fowsniff/cover.webp?v=ad5311c5" alt="" loading="lazy">
+    <div class="cbody">
+      <h2>Fowsniff CTF</h2>
+      <p>Fowsniff is a TryHackMe machine about a company that was breached. I followed the leak to a public dump of password hashes, cracked them and used one to read a staff mailbox over POP3. An email there held a temporary SSH password for a user who never changed it. For root, I edited a login banner script that runs as root on every SSH login.</p>
+      <div class="cmeta"><span>TryHackMe</span><i>·</i><time datetime="2026-11-14">14 Nov 2026</time></div>
+    </div>
+  </a>
+</li><li class="card" data-platform="TryHackMe">
+  <a href="/writeups/anonymous/">
+    <img class="cover" src="/images/anonymous/cover.webp?v=12f03845" alt="" loading="lazy">
+    <div class="cbody">
+      <h2>Anonymous</h2>
+      <p>Anonymous is a TryHackMe machine with an FTP server open to anyone. Inside it I found a cleanup script that ran on a timer and that anyone could edit, so I replaced it with a reverse shell and got in as namelessone. For root, I found env with the SUID bit set and used it to start a root shell.</p>
+      <div class="cmeta"><span>TryHackMe</span><i>·</i><time datetime="2026-11-13">13 Nov 2026</time></div>
+    </div>
+  </a>
+</li><li class="card" data-platform="TryHackMe">
+  <a href="/writeups/basic-pentesting/">
+    <img class="cover" src="/images/basic-pentesting/cover.webp?v=7351e368" alt="" loading="lazy">
+    <div class="cbody">
+      <h2>Basic Pentesting</h2>
+      <p>Basic Pentesting is a TryHackMe machine with a web server, Samba and SSH. Notes on the web server and a Samba share pointed me to a user with a weak password, which I brute-forced over SSH. As that user I could read another user's private SSH key, so I cracked its passphrase and logged in as them to read the final password.</p>
+      <div class="cmeta"><span>TryHackMe</span><i>·</i><time datetime="2026-11-08">8 Nov 2026</time></div>
+    </div>
+  </a>
+</li></ul>
+  <p class="empty" id="empty" hidden>No writeup on that platform yet.</p>
+</main>
+<footer><div class="in"><span>© 2026 ravven</span><a href="https://github.com/xravven" target="_blank" rel="noopener">GitHub</a></div></footer>
+<div class="search" hidden><div class="sbox"><label><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" placeholder="Search writeups, tools, techniques" autocomplete="off" aria-label="Search"></label><kbd>Esc</kbd><ul class="sres"></ul></div></div>
+<script id="sdata" type="application/json">[{"t":"Dav","p":"TryHackMe","d":"8 Dec 2026","u":"/writeups/dav/","k":"dav tryhackme linux nmap (apache on 80) gobuster finds /webdav (401) default login wampp / xampp php reverse shell uploaded with cadaver shell as www-data sudo cat reads root.txt webdav default-credentials file-upload php reverse-shell sudo cat nmap gobuster cadaver netcat revshells.com"},{"t":"Simple CTF","p":"TryHackMe","d":"24 Nov 2026","u":"/writeups/simple-ctf/","k":"simple ctf tryhackme linux nmap -p- (ftp, http, ssh on 2222) gobuster finds /simple cms made simple 2.2.8 cve-2019-9053 sqli dumps and cracks mitch's hash ssh as mitch on 2222 sudo vim nopasswd root ftp cms sqli cve password-cracking ssh sudo vim nmap ftp gobuster cve-2019-9053 exploit ssh vim"},{"t":"Easy Peasy","p":"TryHackMe","d":"23 Nov 2026","u":"/writeups/easypeasy/","k":"easy peasy tryhackme linux nmap (80, 6498, 65524) gobuster + page source: 3 flags hidden directory john cracks a gost hash steghide gives ssh creds ssh as boring on 6498 writable root cron script root web enumeration encoding hash-cracking steganography ssh cron reverse-shell nmap gobuster devtools hashes.com cyberchef john steghide cryptii ssh netcat"},{"t":"Pickle Rick","p":"TryHackMe","d":"23 Nov 2026","u":"/writeups/pickle-rick/","k":"pickle rick tryhackme linux · web html comment (user) robots.txt (password) command panel python reverse shell sudo nopasswd all root web source-code command-injection reverse-shell sudo nmap gobuster curl devtools revshells.com netcat"},{"t":"Fowsniff CTF","p":"TryHackMe","d":"14 Nov 2026","u":"/writeups/fowsniff/","k":"fowsniff ctf tryhackme linux nmap (ssh, http, pop3, imap) breach notice + hijacked x handle leaked md5 dump on github crack hashes pop3 as seina temp ssh password in email ssh as baksteen group-writable motd script root osint password-leak md5 pop3 email ssh motd reverse-shell nmap google hashes.com metasploit netcat ssh nano"},{"t":"Anonymous","p":"TryHackMe","d":"13 Nov 2026","u":"/writeups/anonymous/","k":"anonymous tryhackme linux nmap (ftp, ssh, smb) anonymous ftp world-writable clean.sh run by cron bash reverse shell as namelessone suid /usr/bin/env root ftp anonymous-login smb cron writable-script reverse-shell suid env nmap metasploit smbclient ftp netcat gtfobins"},{"t":"Basic Pentesting","p":"TryHackMe","d":"8 Nov 2026","u":"/writeups/basic-pentesting/","k":"basic pentesting tryhackme linux nmap gobuster finds /development notes from k and j enum4linux + smb share: kay and jan hydra cracks jan's ssh password kay's private key is world-readable ssh2john + john crack the passphrase ssh as kay pass.bak web smb enumeration brute-force ssh ssh-key john lateral-movement nmap gobuster enum4linux smbclient hydra linenum ssh2john john ssh"}]</script>
+<script src="/assets/site.js?v=5b23ec8f" defer></script>
+</body>
+</html>
