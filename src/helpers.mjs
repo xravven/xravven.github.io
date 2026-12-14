@@ -119,3 +119,6 @@ export const why = (t) => `<div class="why"><b>Why it works</b><p>${t}</p></div>
 export const step = (n, h, b) => `<div class="step"><h3><span class="n">${n}</span>${h}</h3>${dedupe(n, h, b)}</div>`;
 
 export const hidden = (n = 8) => "&bull;".repeat(n) + '   <span class="hl">(answer hidden)</span>';
+
+// a flag shown masked, like THM{••••••••••••••} (dots in the answer colour, no label)
+export const flag = (n = 14, pre = "THM") => `${pre}{<span class="hl">${"&bull;".repeat(n)}</span>}`;
