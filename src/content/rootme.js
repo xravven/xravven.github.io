@@ -120,7 +120,7 @@ www-data` }) +
 
     { id: "q7", h: "Q7. Search for files with SUID permission, which file is weird?", body:
       step(1, "Find SUID files",
-        term({ ...S, mark: ["/usr/bin/python2.7"], cmds: [{ c: "find / -perm 4000 2&gt;/dev/null" }, { c: "find / -perm -4000 2&gt;/dev/null", out:
+        term({ ...S, mark: ["/usr/bin/python2.7"], cmds: [{ c: "find / -perm -4000 2&gt;/dev/null", out:
 `/usr/lib/dbus-1.0/dbus-daemon-launch-helper
 /usr/lib/snapd/snap-confine
 /usr/lib/x86_64-linux-gnu/lxc/lxc-user-nic
@@ -140,7 +140,7 @@ www-data` }) +
 /usr/bin/pkexec
 /snap/core/8268/bin/mount
 ...` }] }) +
-        "<p>My first try without the dash returns nothing: <code>-perm 4000</code> matches only files whose mode is exactly 4000. <code>-perm -4000</code> matches any file with the SUID bit set. The marked file is the odd one: a language interpreter has no reason to run as root.</p>")
+        "<p>The dash in <code>-perm -4000</code> means \"at least this bit\", so <code>find</code> lists every file that has the SUID bit set. The marked file is the odd one: a language interpreter has no reason to run as root.</p>")
     },
 
     { id: "q8", h: "Q8-Q9. Find a form to escalate your privileges, root.txt", body:
